@@ -1,0 +1,5 @@
+spark-class org.apache.spark.deploy.master.Master --host 200.200.200.127 --port 7077 --webui-port 8080
+
+spark-class org.apache.spark.deploy.worker.Worker spark://200.200.200.127:7077 --host 200.200.200.127 --port 8881 --webui-port 8081 --cores 4 --memory 4g
+
+spark-submit --master spark://200.200.200.127:7077 --deploy-mode client --conf spark.driver.host=200.200.200.127 --conf spark.driver.bindAddress=0.0.0.0 --conf spark.driver.port=5001 --conf spark.blockManager.port=5002 --total-executor-cores 8 --executor-cores 4 --executor-memory 2g app.py
